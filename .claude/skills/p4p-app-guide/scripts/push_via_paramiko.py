@@ -27,8 +27,8 @@ def main() -> None:
     chan = cli.get_transport().open_session()
     chan.settimeout(600)
     chan.exec_command(f"git-receive-pack '{REPO}'")
-    chan.sendall(b"0000")
-
+    # NOTE: do NOT send the 0000 flush before reading the advertisement —
+    # GitHub closes the session silently if stdin sees EOF/flush too early.
     # read advertisement
     adv = b""
     while not adv.endswith(b"0000") and not chan.exit_status_ready():
