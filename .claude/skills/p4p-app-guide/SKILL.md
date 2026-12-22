@@ -12,8 +12,8 @@ description: คู่มือโครงสร้าง สถาปัตย
 
 | ไฟล์ | บทบาท |
 |---|---|
-| `index.html` (~5,437 บรรทัด) | แอปทั้งหมด: HTML + CSS + JS ในไฟล์เดียว |
-| `Code.gs` (514 บรรทัด) | Google Apps Script Web App — backend บนชีตกลาง |
+| `index.html` (~5,497 บรรทัด) | แอปทั้งหมด: HTML + CSS + JS ในไฟล์เดียว |
+| `Code.gs` (524 บรรทัด) | Google Apps Script Web App — backend บนชีตกลาง |
 | `README.md` | คู่มือผู้ใช้ทีม + ที่มาของแต่ละฟีเจอร์ |
 
 - **Live**: https://mdhum99.github.io/p4p-fm/ (GitHub Pages, branch `main` root, repo `github.com/mdhum99/p4p-fm`)
@@ -27,7 +27,7 @@ description: คู่มือโครงสร้าง สถาปัตย
 
 - **ข้อมูลผู้ใช้**: `localStorage` key `p4p_fm_app_v1` + เดือน (`p4p_fm_app_v1_<ปี>_<เดือน>`) — 1 คน 1 เดือน 1 ชุดข้อมูล, PIN อยู่ `sessionStorage` key `p4p_fm_pinsession` (ตายตามปิดแท็บ ตั้งใจ)
 - **ชีตเป้าหมาย**: "P4P Family Medicine 2569" id `1GLvhWVQj174VaZXpHuOSZ3xH2N_efk69UKlrubg0WTk` — 1 คน = 1 แท็บ ต่อท้ายเดือนอัตโนมัติ `"นพ.ฮัมดี · พ.ย. 2569"`
-- **GAS Web App ปัจจุบัน (v2 มี PIN auth)**: URL ในค่า `DEFAULT_GAS_URL` ที่ `index.html:3194`, ตอบ `version: "2026-11-05-auth2"` (Code.gs:30) — URL รุ่นเก่าอยู่ใน `LEGACY_GAS_URLS` (index.html:3284) และ `migrateLegacyGasUrl()` ย้ายเครื่องผู้ใช้เก่าให้อัตโนมัติ
+- **GAS Web App ปัจจุบัน (v2 มี PIN auth)**: URL ในค่า `DEFAULT_GAS_URL` ที่ `index.html:3220`, ตอบ `version: "2026-12-22-rows19"` (Code.gs:30) — URL รุ่นเก่าอยู่ใน `LEGACY_GAS_URLS` (index.html:3304) และ `migrateLegacyGasUrl()` ย้ายเครื่องผู้ใช้เก่าให้อัตโนมัติ
 - **Action ฝั่ง GAS**: `roster` (ชื่อ+hasPin), `set_pin`, `load`, `save` — ทุก action ส่ง `name`+`pin` ตรวจทุกครั้ง ผิด 5 ครั้งล็อก 5 นาที (CacheService)
 - **กลไกกันทับข้อมูลจริง**: ตารางว่าง + แท็บมีข้อมูล + ไม่มี `force` → `OVERWRITE_PREVENTED`; `tabOwnershipError_` บังคับแท็บขึ้นต้นด้วยชื่อล็อกอิน → `NOT_YOUR_TAB`
 - **Sync**: สวิตช์ Auto Sync default ON, debounce 3 วิ → `pushToSheet({auto:true})`, มี dedupe/retry/keepalive, สลับเดือน = `flushPendingAutoSync()` ส่งของเดือนเก่าก่อน
@@ -39,22 +39,23 @@ description: คู่มือโครงสร้าง สถาปัตย
 | ชุดสี/token ทั้งหมด (:root light) | ~18–80 |
 | CSS `.ic` ไอคอน | 1511–1533 |
 | SVG sprite `<symbol>` 27 ตัว | 1823–1938 |
-| `ACTIVITIES` (20 กิจกรรม id 1–20) | 2995 |
-| `CATEGORY_NAMES` A–F | 3018 |
-| `CATEGORY_SUB_NAMES` A1–E1 (มีคีย์รวม "A2/A4", "C1/C3") | 3028 |
-| `THAI_HOLIDAYS` 2567–2571 | 3050 |
-| `STORAGE_KEY` | 3188 |
-| `DEFAULT_GAS_URL` | 3194 |
-| `PIN_SESSION_KEY` | 3663 |
-| `downloadMatrixExcel()` | 4325 |
-| `TAB_MONTH_SUFFIX_RE` | 4669 |
-| `effectiveTabName()` | 4689 |
-| `iconHtml(name)` | 5308 |
+| `ACTIVITIES` (19 กิจกรรม id 1–19; แถวเก่า 2+3 รวมเป็นกิจกรรม 2) | 3005 |
+| `CATEGORY_NAMES` A–F | 3027 |
+| `CATEGORY_SUB_NAMES` A1–F3 (รวมรหัสย่อยหลายหมวด เช่น "A1/B2", "D1/D3/F3") | 3039 |
+| `THAI_HOLIDAYS` 2567–2571 | 3076 |
+| `STORAGE_KEY` | 3214 |
+| `DEFAULT_GAS_URL` | 3220 |
+| `PIN_SESSION_KEY` | 3723 |
+| `downloadMatrixExcel()` | 4385 |
+| `TAB_MONTH_SUFFIX_RE` | 4729 |
+| `effectiveTabName()` | 4749 |
+| `iconHtml(name)` | 5368 |
 
-- กิจกรรม id = แถวในชีต 5 + id (กิจกรรม 11 → row 16, กิจกรรม 12 → row 17)
-- โซนเขียนชีต: `G6:AK24` (20 แถว × 31 วัน) แต้มรวมชีตคำนวณด้วยสูตร F5 `=SUM(F6:F25)` ฝั่งชีต
-- **กับดักในไฟล์**: JS string `"</table></body></html>"` ที่ ~บรรทัด 4369 อยู่ใน `downloadMatrixExcel()` — ถ้าทำเครื่องมือแทนที่ข้อความทั้งไฟล์ (regex/replace ทั้งเอกสาร) ต้องเผื่อตำแหน่งนี้
-- `setSyncBadge()` อยู่บรรทัด ~4876 รับ HTML ตรง ๆ (ไม่ escape) — ข้อความที่มาจากผู้ใช้ต้อง escape ก่อนส่ง
+- กิจกรรม id = แถวในชีต 5 + id (กิจกรรม 11 → row 16, กิจกรรม 19 → row 24)
+- โซนเขียนชีต: `G6:AK24` (19 แถว × 31 วัน) แต้มรวมชีตคำนวณด้วยสูตร F5 `=SUM(F6:F24)` ฝั่งชีต
+- **โครงสร้าง 19 กิจกรรม (ส.ค. 2568)**: แถวเดิม 2+3 รวมเป็นกิจกรรม 2 "ออกหน่วย / ดูแลนอกสถานพยาบาล" (15 แต้ม) เดิม 4–20 เลื่อนเป็น 3–19 · เว็บมี `migrateActivityMerge19()` (activitySchema ขั้น 3) · GAS `handleSaveP4P` รับ matrix 20 แถวจากเว็บเก่าแล้วแปลงเป็น 19 ก่อนบันทึก (VERSION `2026-12-22-rows19`)
+- **กับดักในไฟล์**: JS string `"</table></body></html>"` ที่ ~บรรทัด 4429 อยู่ใน `downloadMatrixExcel()` — ถ้าทำเครื่องมือแทนที่ข้อความทั้งไฟล์ (regex/replace ทั้งเอกสาร) ต้องเผื่อตำแหน่งนี้
+- `setSyncBadge()` อยู่บรรทัด ~4936 รับ HTML ตรง ๆ (ไม่ escape) — ข้อความที่มาจากผู้ใช้ต้อง escape ก่อนส่ง
 
 ## กติกาเฉพาะที่พังมาแล้ว (ห้ามทำซ้ำ)
 
@@ -101,6 +102,7 @@ Chrome headless บน macOS clamp ความกว้าง ≥500px — **�
 - `d241184` Responsive มือถือ (จุดหลัก: `minmax(0,1fr)`, `min-width:0`, stepper wrap, modal ปุ่ม column-reverse ≤480px)
 - `d4bf201` ดีไซน์ Warm Editorial (สี/ฟอนต์/ธีมมืด)
 - `8ccfb92` **ไอคอน emoji → SVG sprite 27 ตัว** (ทั้ง HTML ตายตัว, `iconHtml`, `setSyncBadge`; แก้บั๊ก `textContent` ทับไอคอนด้วย span-id pattern)
+- (ยังไม่ commit ณ 22 ธ.ค. 2569) **โครงสร้าง 19 กิจกรรม**: ACTIVITIES ตามเอกสารหลักเกณฑ์ P4P (เริ่มใช้ ส.ค. 2568), `migrateActivityMerge19()` schema ขั้น 3, GAS รับ matrix 20 แถวเก่า, ชีตจริงย้ายข้อมูลแล้ว (สำรองไว้ `sheet_backup_g1ak25_20261222.json` — ไม่ commit มีข้อมูลทีม), แท็บ "หมวดงาน FM" ในชีตอัปเดตเป็น 19 รายการแล้ว — **ต้อง redeploy GAS เป็นเวอร์ชัน `2026-12-22-rows19`**
 
 ## งานค้าง/ถัดไปที่อนุญาตไว้แล้ว
 
