@@ -1998,7 +1998,7 @@ details.sync-instructions[open] summary {
     <div class="kpi-card">
       <div class="kpi-label">รวมแต้มสะสมทั้งเดือน</div>
       <div class="kpi-value num" id="totalPointsDisplay">0.00</div>
-      <div class="kpi-sub">คำนวณตามสูตร =SUM(F6:F25) ของชีต</div>
+      <div class="kpi-sub">คำนวณตามสูตร =SUM(F6:F24) ของชีต</div>
     </div>
 
     <div class="kpi-card k-accent">
@@ -2213,7 +2213,7 @@ details.sync-instructions[open] summary {
                 กรอก URL เว็บแอป Google Apps Script ที่ผู้ดูแลกลุ่มงานตั้งไว้ครั้งเดียว —
                 เมื่อเปิด <strong>"ซิงก์อัตโนมัติ"</strong> ระบบจะส่งข้อมูลเข้าชีตให้เองทุกครั้งที่แก้ไข
                 (Auto Save to Sheet) หรือกดปุ่ม <strong>"บันทึกเข้าชีต"</strong> ที่มุมขวาบนเพื่อส่งทันที —
-                ระบบสร้างแท็บให้อัตโนมัติถ้ายังไม่มี และเขียนข้อมูลลง G6:AK25 ตรงจุด
+                ระบบสร้างแท็บให้อัตโนมัติถ้ายังไม่มี และเขียนข้อมูลลง G6:AK24 ตรงจุด
               </p>
             </div>
           </div>
@@ -2303,14 +2303,14 @@ details.sync-instructions[open] summary {
             <div class="sync-icon icon-sheet">G6</div>
             <div class="sync-card-body">
               <h3>วางใน Google Sheet ตรงจุดทันที</h3>
-              <p>คัดลอกเฉพาะตัวเลข 20 แถว × 31 วัน สำหรับวางทับช่วง G6:AK25</p>
+              <p>คัดลอกเฉพาะตัวเลข 19 แถว × 31 วัน สำหรับวางทับช่วง G6:AK24</p>
             </div>
           </div>
 
           <div class="sync-instructions" style="margin-top:14px;">
             <strong>ขั้นตอน:</strong>
             <ol>
-              <li>กดปุ่ม <strong>"คัดลอกข้อมูลวันที่ 1–31 (G6:AK25)"</strong> ด้านล่าง</li>
+              <li>กดปุ่ม <strong>"คัดลอกข้อมูลวันที่ 1–31 (G6:AK24)"</strong> ด้านล่าง</li>
               <li>เปิด Google Sheet "P4P Family Medicine 2569" ของเดือนนั้น</li>
               <li>คลิกที่เซลล์ <strong>G6</strong></li>
               <li>กด <strong>Ctrl+V</strong> (Mac: <strong>Cmd+V</strong>)</li>
@@ -2319,7 +2319,7 @@ details.sync-instructions[open] summary {
           </div>
         </div>
 
-        <button class="btn btn-sheet" id="copyG6Btn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>คัดลอกข้อมูลวันที่ 1–31 (G6:AK25)</button>
+        <button class="btn btn-sheet" id="copyG6Btn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>คัดลอกข้อมูลวันที่ 1–31 (G6:AK24)</button>
       </div>
 
       <div class="sync-card">
@@ -2338,7 +2338,7 @@ details.sync-instructions[open] summary {
         </div>
 
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <button class="btn btn-primary" id="copyFullTableBtn"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg>คัดลอกตารางทั้งหมด (A4:AK25)</button>
+          <button class="btn btn-primary" id="copyFullTableBtn"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg>คัดลอกตารางทั้งหมด (A4:AK24)</button>
           <button class="btn btn-subtle" id="copyCsvBtn"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>คัดลอกเป็นข้อความ CSV</button>
         </div>
       </div>
@@ -2485,12 +2485,12 @@ details.sync-instructions[open] summary {
 
 // ====== ค่าตั้งต้น ======
 var SPREADSHEET_ID = "1GLvhWVQj174VaZXpHuOSZ3xH2N_efk69UKlrubg0WTk"; // ใช้เมื่อรันเป็น standalone script
-var TEMPLATE_TAB = "Sheet1";      // แท็บต้นแบบ (20 กิจกรรม พร้อมสูตร)
+var TEMPLATE_TAB = "Sheet1";      // แท็บต้นแบบ (19 กิจกรรม พร้อมสูตร)
 var USER_TAB = "_USERS_PIN_";     // แท็บสมุดทะเบียนผู้ใช้ (ชื่อ + PIN hash)
 var OPTIONAL_SECRET = "";         // รหัสผ่านระดับเว็บแอป (ว่าง = ใช้ PIN รายคนแทน)
-var VERSION = "2026-11-05-auth2"; // แก้โค้ดแล้วต้อง redeploy เป็นเวอร์ชันใหม่เสมอ
+var VERSION = "2026-12-22-rows19"; // แก้โค้ดแล้วต้อง redeploy เป็นเวอร์ชันใหม่เสมอ
 
-var FIRST_ROW = 6, ROW_COUNT = 20;   // G6:AK25
+var FIRST_ROW = 6, ROW_COUNT = 19;   // G6:AK24
 var FIRST_COL = 7, COL_COUNT = 31;
 
 // จำกัดจำนวนครั้งที่กรอก PIN ผิดต่อชื่อ (กันเดารหัส)
@@ -2790,7 +2790,7 @@ function tabOwnershipError_(data, tabName) {
   return null;
 }
 
-/** อ่าน matrix 20×31 จากแท็บของผู้ใช้กลับไปให้เว็บ (สำหรับเครื่องใหม่ดึงข้อมูลตัวเอง) */
+/** อ่าน matrix 19×31 จากแท็บของผู้ใช้กลับไปให้เว็บ (สำหรับเครื่องใหม่ดึงข้อมูลตัวเอง) */
 function handleLoadP4P(data) {
   var ss = getSpreadsheet();
   var authErr = authCheck_(ss, data);
@@ -2844,7 +2844,7 @@ function emptyMatrix_() {
   return out;
 }
 
-/** บันทึก matrix 20×31 ลงแท็บของผู้ใช้ (สร้างแท็บให้อัตโนมัติถ้ายังไม่มี) */
+/** บันทึก matrix 19×31 ลงแท็บของผู้ใช้ (สร้างแท็บให้อัตโนมัติถ้ายังไม่มี) */
 function handleSaveP4P(data) {
   var ss = getSpreadsheet();
 
@@ -2889,8 +2889,18 @@ function handleSaveP4P(data) {
     targetSheet.getRange("A3").setValue(line3);
   }
 
-  // ตรวจรูปแบบ matrix: 20 แถว × 31 คอลัมน์ ค่าเป็นตัวเลข 0-9999 หรือช่องว่าง
+  // ตรวจรูปแบบ matrix: 19 แถว × 31 คอลัมน์ ค่าเป็นตัวเลข 0-9999 หรือช่องว่าง
+  // (เว็บรุ่นเก่า 20 แถว: รวมแถว 2+3 เป็นแถวเดียวแล้วตัดแถวสุดท้าย ให้เป็น 19 แถวก่อนบันทึก)
   var matrix = data.matrix;
+  if (Array.isArray(matrix) && matrix.length === 20 && ROW_COUNT === 19) {
+    var mergedRow = [];
+    for (var mc = 0; mc < COL_COUNT; mc++) {
+      var ma = Number((matrix[1] || [])[mc]) || 0;
+      var mb = Number((matrix[2] || [])[mc]) || 0;
+      mergedRow.push(ma + mb > 0 ? ma + mb : "");
+    }
+    matrix = [matrix[0], mergedRow].concat(matrix.slice(3, 20));
+  }
   if (!matrix || !Array.isArray(matrix) || matrix.length !== ROW_COUNT) {
     return createJsonResponse({
       status: "error",
@@ -2946,7 +2956,7 @@ function handleSaveP4P(data) {
     }
   }
 
-  // เขียนทับทั้งช่วง G6:AK25 ในคำสั่งเดียว
+  // เขียนทับทั้งช่วง G6:AK24 ในคำสั่งเดียว
   targetSheet.getRange(FIRST_ROW, FIRST_COL, ROW_COUNT, COL_COUNT).setValues(values);
 
   // รอสูตรคำนวณ แล้วอ่านผลรวมจากชีตจริง (D = อัตราแต้ม, E = จำนวนรวม, F5 = แต้มรวมทั้งหมด)
@@ -2979,7 +2989,7 @@ function handleSaveP4P(data) {
 /**
  * P4P Family Medicine — แบบบันทึกผลการปฏิบัติงาน
  * Schema mirrors Google Sheet "P4P Family Medicine 2569" (gid=1327780690):
- *   rows 6-25 = 20 activities, cols G..AK = days 1-31, E = รวมจำนวน, F = รวมแต้ม (D*E), F5 = SUM(F6:F25)
+ *   rows 6-24 = 19 activities, cols G..AK = days 1-31, E = รวมจำนวน, F = รวมแต้ม (D*E), F5 = SUM(F6:F24)
  */
 
 var THAI_MONTHS = ["", "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
@@ -2988,31 +2998,30 @@ var THAI_MONTHS = ["", "มกราคม", "กุมภาพันธ์", "
 var THAI_MONTHS_SHORT = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.",
   "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
 
-// 20 activities, exact names/units/rates from the sheet (typos "ชั้วโมง" corrected to "ชั่วโมง", "หัตฐการ" kept as in sheet)
+// 19 activities, exact names/units/rates from the sheet (typos "ชั้วโมง" corrected to "ชั่วโมง")
 /* cat = หมวดหลัก A–F ตาม "ตารางสรุปภาระงานแพทย์เวชศาสตร์ครอบครัว แยกประเภทงาน"
    (ประกาศราชวิทยาลัยแพทย์เวชศาสตร์ครอบครัวฯ 19/2568 + WONCA Europe 2023)
    sub = รหัสหมวดย่อย เช่น A1 = ผู้ป่วยนอก first-contact, A3 = หัตถการ */
 var ACTIVITIES = [
-  { id: 1,  name: "ตรวจ OPD  Checkup",                          unit: "คน",      pts: 10.00, cat: "A", sub: "A1" },
-  { id: 2,  name: "ออกตรวจ คลินิกหมอครอบครัวและรพ.สต.",         unit: "คน",      pts: 10.00, cat: "A", sub: "A1" },
-  { id: 3,  name: "ออกตรวจ เรือนจำ",                            unit: "คน",      pts: 15.00, cat: "A", sub: "A1" },
-  { id: 4,  name: "ตรวจ OPD ผู้สูงอายุ",                        unit: "คน",      pts: 25.00, cat: "A", sub: "A4" },
-  { id: 5,  name: "ตรวจ OPD  Palliative care",                  unit: "คน",      pts: 25.00, cat: "A", sub: "A4" },
-  { id: 6,  name: "ตรวจ OPD Telemedicine",                      unit: "คน",      pts: 10.00, cat: "A", sub: "A1" },
-  { id: 7,  name: "ตรวจ OPD กัญชาทางการแพทย์",                  unit: "คน",      pts: 25.00, cat: "A", sub: "A1" },
-  { id: 8,  name: "Round Palliative care (1 ครั้ง / ราย / วัน)", unit: "คน",     pts: 10.00, cat: "A", sub: "A2/A4" },
-  { id: 9,  name: "Round Home ward (1 ครั้ง / ราย / วัน)",       unit: "คน",     pts: 10.00, cat: "B", sub: "B1" },
-  { id: 10, name: "วิทยากร",                                    unit: "ชั่วโมง", pts: 33.00, cat: "E", sub: "E1" },
-  { id: 11, name: "สั่งการตามนโยบาย/คำสั่งหนังสือราชการ",         unit: "ฉบับ",    pts: 5.00,  cat: "D", sub: "D1" },
-  { id: 12, name: "ประชุม CUP/PCC, เครือข่าย รพ.สต.",             unit: "ชั่วโมง", pts: 8.00,  cat: "D", sub: "D2" },
-  { id: 13, name: "ประชุมวิชาการ,PCT,ภายในโรงพยาบาล",            unit: "ชั่วโมง", pts: 10.00, cat: "C", sub: "C2" },
-  { id: 14, name: "ประชุมโดยการสมัคร",                           unit: "ครั้ง",   pts: 7.85,  cat: "E", sub: "E1" },
-  { id: 15, name: "ลงชุมชนเยี่ยมบ้าน Home Health Care",          unit: "คน",      pts: 30.00, cat: "B", sub: "B1" },
-  { id: 16, name: "รับ Consult Palliative Care",                unit: "คน",      pts: 30.00, cat: "C", sub: "C1" },
-  { id: 17, name: "รับ Consult จาก PCC/PCU ที่รับผิดชอบ",       unit: "คน",      pts: 15.00, cat: "C", sub: "C1/C3" },
-  { id: 18, name: "Family Meeting /Counselling",                unit: "คน",      pts: 30.00, cat: "C", sub: "C2" },
-  { id: 19, name: "DM Remission",                               unit: "คน",      pts: 25.00, cat: "B", sub: "B2" },
-  { id: 20, name: "หัตฐการ",                                    unit: "คน",      pts: 8.00,  cat: "A", sub: "A3" }
+  { id: 1, name: "ตรวจ OPD Checkup", unit: "คน", pts: 10.00, cat: "A", sub: "A1" },
+  { id: 2, name: "ออกหน่วย / ดูแลนอกสถานพยาบาล", unit: "คน", pts: 15.00, cat: "B", sub: "B1" },
+  { id: 3, name: "ตรวจ OPD ผู้สูงอายุ", unit: "คน", pts: 25.00, cat: "A", sub: "A1/B2" },
+  { id: 4, name: "ตรวจ OPD Palliative care", unit: "คน", pts: 25.00, cat: "A", sub: "A4" },
+  { id: 5, name: "ตรวจ OPD Telemedicine", unit: "คน", pts: 10.00, cat: "A", sub: "A1/C3" },
+  { id: 6, name: "ตรวจ OPD กัญชาทางการแพทย์", unit: "คน", pts: 25.00, cat: "A", sub: "A1" },
+  { id: 7, name: "Round Palliative care (1 ครั้ง / ราย / วัน)", unit: "คน", pts: 10.00, cat: "A", sub: "A2/A4/C3" },
+  { id: 8, name: "Round Home ward (1 ครั้ง / ราย / วัน)", unit: "คน", pts: 10.00, cat: "A", sub: "A2/C3" },
+  { id: 9, name: "วิทยากร", unit: "ชั่วโมง", pts: 33.00, cat: "E", sub: "E1" },
+  { id: 10, name: "สั่งการตามนโยบาย/คำสั่งหนังสือราชการ", unit: "ฉบับ", pts: 5.00, cat: "D", sub: "D1/D3/F3" },
+  { id: 11, name: "ประชุม CUP/PCC, เครือข่าย รพ.สต.", unit: "ชั่วโมง", pts: 8.00, cat: "D", sub: "D2" },
+  { id: 12, name: "ประชุมวิชาการ, PCT, ภายในโรงพยาบาล", unit: "ชั่วโมง", pts: 10.00, cat: "C", sub: "C2/E2" },
+  { id: 13, name: "ประชุมโดยการสมัคร/สปอนเซอร์", unit: "ครั้ง", pts: 7.85, cat: "E", sub: "E3" },
+  { id: 14, name: "ลงชุมชนเยี่ยมบ้าน Home Health Care", unit: "คน", pts: 30.00, cat: "B", sub: "B1" },
+  { id: 15, name: "รับ Consult Palliative Care", unit: "คน", pts: 30.00, cat: "A", sub: "A4" },
+  { id: 16, name: "รับ Consult จาก PCC/PCU ที่รับผิดชอบ", unit: "คน", pts: 15.00, cat: "B", sub: "B3/C1" },
+  { id: 17, name: "Family Meeting / Counselling", unit: "คน", pts: 30.00, cat: "A", sub: "A4/C2" },
+  { id: 18, name: "DM Remission", unit: "คน", pts: 25.00, cat: "B", sub: "B2" },
+  { id: 19, name: "หัตถการ (ระบุ HN)", unit: "คน", pts: 8.00, cat: "A", sub: "A3" }
 ];
 
 var CATEGORY_NAMES = {
@@ -3024,22 +3033,39 @@ var CATEGORY_NAMES = {
   F: "F. งานเอกสารและธุรการ"
 };
 
-/* ชื่อสั้นของหมวดย่อย (ใช้โชว์ในการ์ดกิจกรรมและ filter) */
+/* ชื่อสั้นของหมวดย่อย (ใช้โชว์ในการ์ดกิจกรรมและ filter)
+   อ้างอิงคำนิยาม: ไฟล์ fm_workload_categories (กรอบราชวิทยาลัยฯ 19/2568)
+   คีย์คือค่า sub ของ ACTIVITIES แบบเรียงตามเอกสารหลักเกณฑ์ P4P ฉบับปรับปรุง */
 var CATEGORY_SUB_NAMES = {
   A1: "ผู้ป่วยนอก (OPD)",
   A2: "ผู้ป่วยใน / เวลาฉุกเฉิน",
   A3: "หัตถการ/เฉพาะทาง",
   A4: "ผู้ป่วยกลุ่มเปราะบาง/Palliative",
   "A2/A4": "ผู้ป่วยใน (IPD) / Palliative",
+  "A1/B2": "OPD + ส่งเสริมสุขภาพ-ป้องกันโรค",
+  "A1/C3": "OPD + ระบบดูแลต่อเนื่อง",
+  "A2/A4/C3": "IPD / Palliative / ดูแลต่อเนื่อง",
+  "A2/C3": "IPD + ระบบดูแลต่อเนื่อง",
+  "A4/C2": "Palliative + ผู้นำทีมสหวิชาชีพ",
   B1: "เยี่ยมบ้าน/นอกสถานพยาบาล",
   B2: "ส่งเสริมสุขภาพ-ป้องกันโรค",
+  B3: "งานดูแลกลุ่มประชากร",
+  "B3/C1": "กลุ่มประชากร + Referral รอยต่อ",
   C1: "Referral/Consult รอยต่อ",
   C2: "ผู้นำทีม/ประชุมวางแผนดูแล",
   C3: "ระบบดูแลต่อเนื่อง (CoC)",
   "C1/C3": "Referral/Consult + ดูแลต่อเนื่อง",
+  "C2/E2": "ผู้นำทีม + งานคุณภาพ",
   D1: "บริหารหน่วยงาน",
   D2: "บริหารเครือข่ายปฐมภูมิ",
-  E1: "การสอน/พัฒนากำลังคน"
+  D3: "ข้อมูล/รายงาน/สิทธิ",
+  "D1/D3/F3": "สั่งการ / รายงาน-สิทธิ / ธุรการ",
+  E1: "การสอน/พัฒนากำลังคน",
+  E2: "งานคุณภาพและมาตรฐาน",
+  E3: "งานวิจัย/EBM",
+  F1: "EHR/documentation",
+  F2: "Inbox/การสื่อสารดิจิทัล",
+  F3: "เรื่องเบ็ดเตล็ดเชิงธุรการ"
 };
 
 /* ---------- วันหยุดราชการไทย ----------
@@ -3276,6 +3302,7 @@ function loadStorage() {
     if (!state.gas.url && DEFAULT_GAS_URL) state.gas.url = DEFAULT_GAS_URL.trim();
     migrateLegacyGasUrl();
     migrateActivityInsert17();
+    migrateActivityMerge19();
   } catch (e) {
     console.warn("อ่านข้อมูลที่บันทึกไว้ไม่ได้:", e);
   }
@@ -3291,11 +3318,12 @@ function migrateLegacyGasUrl() {
   for (var i = 0; i < LEGACY_GAS_URLS.length; i++) {
     if (cur === LEGACY_GAS_URLS[i]) {
       state.gas.url = DEFAULT_GAS_URL.trim();
-      console.log("อัปเดต URL Apps Script จากเวอร์ชันเก่า (19 แถว) เป็นเวอร์ชันใหม่ (20 แถว)");
+      console.log("อัปเดต URL Apps Script จากเวอร์ชันเก่า (20 แถว) เป็นเวอร์ชันใหม่ (19 แถว)");
       return;
     }
   }
 }
+
 
 function saveStorage() {
   try {
@@ -3339,6 +3367,38 @@ function migrateActivityInsert17() {
   state.activitySchema = 2;
   saveStorage();
 }
+
+/* เอกสาร "หลักเกณฑ์ P4P แพทย์ FAMMED (ฉบับปรับปรุง)" เหลือ 19 รายการ:
+   รวม "ออกตรวจคลินิกหมอครอบครัวและรพ.สต." (เดิม 2) + "ออกตรวจ เรือนจำ" (เดิม 3) เป็น "ออกหน่วย / ดูแลนอกสถานพยาบาล" (ใหม่ 2)
+   แล้วเลื่อนเดิม 4–20 ไปเป็น 3–19 — รวมยอดรายวันของ 2+3 และไม่ให้ข้อมูลเดิมไปผูกผิดกิจกรรม ทำครั้งเดียว */
+function migrateActivityMerge19() {
+  if (state.activitySchema >= 3) return;
+  var periods = state.store || {};
+  Object.keys(periods).forEach(function (pk) {
+    var period = periods[pk];
+    if (!period || typeof period !== "object") return;
+    var next = {};
+    var merged = {};
+    [2, 3].forEach(function (oldId) {
+      var src = period[oldId] || period[String(oldId)];
+      if (!src) return;
+      Object.keys(src).forEach(function (d) {
+        merged[d] = (Number(merged[d]) || 0) + (Number(src[d]) || 0);
+      });
+    });
+    if (Object.keys(merged).length) next["2"] = merged;
+    var first = period[1] || period["1"];
+    if (first) next["1"] = first;
+    for (var oldId = 4; oldId <= 20; oldId++) {
+      var v = period[oldId] || period[String(oldId)];
+      if (v) next[String(oldId - 1)] = v;
+    }
+    state.store[pk] = next;
+  });
+  state.activitySchema = 3;
+  saveStorage();
+}
+
 
 function periodKey(m, y) {
   return (y || state.currentYear) + "_" + (m || state.currentMonth);
@@ -4598,7 +4658,7 @@ function generateG6AK24Tsv() {
   return rows.join("\n");
 }
 
-// Header row + total row + 20 activity rows, matching the sheet layout A4:AK25
+// Header row + total row + 19 activity rows, matching the sheet layout A4:AK24
 function generateFullTableTsv() {
   var rows = [];
   var header = ["ที่", "กิจกรรม", "หน่วยนับ", "แต้ม/หน่วย", "รวมจำนวน", "รวมแต้ม"];
@@ -4722,7 +4782,7 @@ function gasUrlConfigured() {
   return /^https:\/\/script\.google\.com\/macros\/s\/.+\/(exec|dev)$/.test((state.gas.url || "").trim());
 }
 
-/* 20 rows × 31 cols of numbers, "" when zero — same shape as the G6:AK25 paste */
+/* 19 rows × 31 cols of numbers, "" when zero — same shape as the G6:AK24 paste */
 function generateMatrixArray() {
   var out = [];
   ACTIVITIES.forEach(function (a) {
@@ -5144,7 +5204,7 @@ function localMonthCellCount(month, year) {
   return n;
 }
 
-/* เขียน matrix 20×31 (ค่าจากชีต G6:AK25) ลง store ของเดือน/ปีที่ระบุ — เฉพาะค่าที่ > 0
+/* เขียน matrix 19×31 (ค่าจากชีต G6:AK24) ลง store ของเดือน/ปีที่ระบุ — เฉพาะค่าที่ > 0
    ข้ามกิจกรรมที่ไม่รู้จักออกจากแถว เพื่อไม่ให้ค่าตกค้างไปอยู่ผิดแถว */
 function applyMatrixFromSheet(matrix, month, year) {
   var k = periodKey(month, year);
@@ -5309,7 +5369,7 @@ function iconHtml(name) {
   return '<svg class="ic" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 }
 
-var ROW_COUNT_LABEL = "20 กิจกรรม × 31 วัน";
+var ROW_COUNT_LABEL = "19 กิจกรรม × 31 วัน";
 
 function setupGasActions() {
   fillGasInputs();
@@ -5370,7 +5430,7 @@ function setupGasActions() {
 function setupSyncActions() {
   var copyG6 = function () {
     copyToClipboard(generateG6AK24Tsv(),
-      "คัดลอก 20×31 วันเรียบร้อย — วางที่เซลล์ G6 ของชีตได้เลย");
+      "คัดลอก 19×31 วันเรียบร้อย — วางที่เซลล์ G6 ของชีตได้เลย");
   };
   document.getElementById("copyG6Btn").addEventListener("click", copyG6);
   document.getElementById("matrixQuickCopyBtn").addEventListener("click", copyG6);

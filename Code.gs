@@ -24,12 +24,12 @@
 
 // ====== ค่าตั้งต้น ======
 var SPREADSHEET_ID = "1GLvhWVQj174VaZXpHuOSZ3xH2N_efk69UKlrubg0WTk"; // ใช้เมื่อรันเป็น standalone script
-var TEMPLATE_TAB = "Sheet1";      // แท็บต้นแบบ (20 กิจกรรม พร้อมสูตร)
+var TEMPLATE_TAB = "Sheet1";      // แท็บต้นแบบ (19 กิจกรรม พร้อมสูตร)
 var USER_TAB = "_USERS_PIN_";     // แท็บสมุดทะเบียนผู้ใช้ (ชื่อ + PIN hash)
 var OPTIONAL_SECRET = "";         // รหัสผ่านระดับเว็บแอป (ว่าง = ใช้ PIN รายคนแทน)
-var VERSION = "2026-11-05-auth2"; // แก้โค้ดแล้วต้อง redeploy เป็นเวอร์ชันใหม่เสมอ
+var VERSION = "2026-12-22-rows19"; // แก้โค้ดแล้วต้อง redeploy เป็นเวอร์ชันใหม่เสมอ
 
-var FIRST_ROW = 6, ROW_COUNT = 20;   // G6:AK25
+var FIRST_ROW = 6, ROW_COUNT = 19;   // G6:AK24
 var FIRST_COL = 7, COL_COUNT = 31;
 
 // จำกัดจำนวนครั้งที่กรอก PIN ผิดต่อชื่อ (กันเดารหัส)
@@ -329,7 +329,7 @@ function tabOwnershipError_(data, tabName) {
   return null;
 }
 
-/** อ่าน matrix 20×31 จากแท็บของผู้ใช้กลับไปให้เว็บ (สำหรับเครื่องใหม่ดึงข้อมูลตัวเอง) */
+/** อ่าน matrix 19×31 จากแท็บของผู้ใช้กลับไปให้เว็บ (สำหรับเครื่องใหม่ดึงข้อมูลตัวเอง) */
 function handleLoadP4P(data) {
   var ss = getSpreadsheet();
   var authErr = authCheck_(ss, data);
@@ -383,7 +383,7 @@ function emptyMatrix_() {
   return out;
 }
 
-/** บันทึก matrix 20×31 ลงแท็บของผู้ใช้ (สร้างแท็บให้อัตโนมัติถ้ายังไม่มี) */
+/** บันทึก matrix 19×31 ลงแท็บของผู้ใช้ (สร้างแท็บให้อัตโนมัติถ้ายังไม่มี) */
 function handleSaveP4P(data) {
   var ss = getSpreadsheet();
 
@@ -428,8 +428,18 @@ function handleSaveP4P(data) {
     targetSheet.getRange("A3").setValue(line3);
   }
 
-  // ตรวจรูปแบบ matrix: 20 แถว × 31 คอลัมน์ ค่าเป็นตัวเลข 0-9999 หรือช่องว่าง
+  // ตรวจรูปแบบ matrix: 19 แถว × 31 คอลัมน์ ค่าเป็นตัวเลข 0-9999 หรือช่องว่าง
+  // (เว็บรุ่นเก่า 20 แถว: รวมแถว 2+3 เป็นแถวเดียวแล้วตัดแถวสุดท้าย ให้เป็น 19 แถวก่อนบันทึก)
   var matrix = data.matrix;
+  if (Array.isArray(matrix) && matrix.length === 20 && ROW_COUNT === 19) {
+    var mergedRow = [];
+    for (var mc = 0; mc < COL_COUNT; mc++) {
+      var ma = Number((matrix[1] || [])[mc]) || 0;
+      var mb = Number((matrix[2] || [])[mc]) || 0;
+      mergedRow.push(ma + mb > 0 ? ma + mb : "");
+    }
+    matrix = [matrix[0], mergedRow].concat(matrix.slice(3, 20));
+  }
   if (!matrix || !Array.isArray(matrix) || matrix.length !== ROW_COUNT) {
     return createJsonResponse({
       status: "error",
@@ -485,7 +495,7 @@ function handleSaveP4P(data) {
     }
   }
 
-  // เขียนทับทั้งช่วง G6:AK25 ในคำสั่งเดียว
+  // เขียนทับทั้งช่วง G6:AK24 ในคำสั่งเดียว
   targetSheet.getRange(FIRST_ROW, FIRST_COL, ROW_COUNT, COL_COUNT).setValues(values);
 
   // รอสูตรคำนวณ แล้วอ่านผลรวมจากชีตจริง (D = อัตราแต้ม, E = จำนวนรวม, F5 = แต้มรวมทั้งหมด)
